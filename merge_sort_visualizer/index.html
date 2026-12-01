@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Merge Sort – Algorithm Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">MS</div>
+      <div class="heading-group">
+        <p class="eyebrow">DATA STRUCTURES &amp; ALGORITHMS</p>
+        <h1>MERGE SORT <span>– ALGORITHM VISUALIZER</span></h1>
+        <p class="subtitle">Understand Divide and Conquer, one step at a time.</p>
+      </div>
+      <div class="student-card">
+        <span class="student-label">CREATED BY</span>
+        <strong>Kunal Diwanji Chaure</strong>
+        <span class="roll-number">ROLL NO. <b>AD2468</b></span>
+      </div>
+    </header>
+
+    <section class="workspace" aria-label="Merge sort visualizer">
+      <section class="control-panel panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">CONTROL CENTER</p>
+            <h2>Build your array</h2>
+          </div>
+          <span class="status-pill" id="statusPill"><i></i><span id="statusText">Ready</span></span>
+        </div>
+
+        <form id="arrayForm" class="array-form">
+          <label for="arrayInput">Enter numbers <span>(comma or space separated)</span></label>
+          <div class="input-row">
+            <input id="arrayInput" type="text" value="38, 12, 27, 43, 9, 31, 18, 25" autocomplete="off" spellcheck="false" aria-describedby="inputHint inputError" />
+            <button class="button button-secondary" type="submit">Load Array</button>
+          </div>
+          <div class="form-foot">
+            <span id="inputHint">Use 1–16 integers, including negative or duplicate values.</span>
+            <span id="inputError" class="input-error" role="alert"></span>
+          </div>
+        </form>
+
+        <div class="random-row">
+          <label for="arraySize">Random array size</label>
+          <select id="arraySize" aria-label="Random array size">
+            <option value="5">5 elements</option>
+            <option value="6">6 elements</option>
+            <option value="7">7 elements</option>
+            <option value="8" selected>8 elements</option>
+            <option value="9">9 elements</option>
+            <option value="10">10 elements</option>
+            <option value="12">12 elements</option>
+            <option value="16">16 elements</option>
+          </select>
+          <button id="randomBtn" class="button button-ghost" type="button">↻ Generate Random</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="playback-heading">
+          <div>
+            <p class="eyebrow">ANIMATION</p>
+            <h2>Playback controls</h2>
+          </div>
+          <div class="speed-control">
+            <label for="speedRange">Speed <b id="speedLabel">Medium</b></label>
+            <input id="speedRange" type="range" min="1" max="5" value="3" step="1" />
+            <div class="speed-ends"><span>Slow</span><span>Fast</span></div>
+          </div>
+        </div>
+
+        <div class="button-grid">
+          <button id="startBtn" class="button button-primary" type="button"><span>▶</span> Start</button>
+          <button id="pauseBtn" class="button button-secondary" type="button" disabled><span>Ⅱ</span> Pause</button>
+          <button id="resumeBtn" class="button button-secondary" type="button" disabled><span>▶</span> Resume</button>
+          <button id="resetBtn" class="button button-ghost" type="button"><span>↺</span> Reset</button>
+          <button id="prevBtn" class="button button-ghost" type="button" disabled><span>←</span> Previous</button>
+          <button id="nextBtn" class="button button-ghost" type="button"><span>→</span> Next Step</button>
+        </div>
+
+        <div class="keyboard-hint"><span class="keycap">Space</span> Play / Pause <span class="key-separator">·</span> <span class="keycap">←</span><span class="keycap">→</span> Step backward / forward</div>
+      </section>
+
+      <section class="visual-panel panel">
+        <div class="visual-heading">
+          <div>
+            <p class="eyebrow">LIVE VISUALIZATION</p>
+            <h2>Sorting in progress</h2>
+          </div>
+          <span class="phase-badge" id="phaseBadge">READY</span>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-meta"><span id="progressText">Step 0 of 0</span><strong id="progressPercent">0%</strong></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <div class="array-stage">
+          <div class="stage-caption">
+            <span class="stage-title">ARRAY</span>
+            <span id="rangeLabel" class="range-label">Load an array to begin</span>
+          </div>
+          <div id="bars" class="bars" aria-label="Array bar visualization">
+            <div class="empty-state">Your array will appear here.</div>
+          </div>
+          <div class="bar-legend">
+            <span><i class="legend-dot dot-active"></i> Active range</span>
+            <span><i class="legend-dot dot-left"></i> Left half</span>
+            <span><i class="legend-dot dot-right"></i> Right half</span>
+            <span><i class="legend-dot dot-sorted"></i> Merged run</span>
+          </div>
+        </div>
+
+        <div class="activity-card" aria-live="polite">
+          <div class="activity-icon" id="activityIcon">✦</div>
+          <div class="activity-copy">
+            <span class="activity-label">WHAT IS HAPPENING?</span>
+            <p id="activityText">Load an array, then press Start Animation to see Merge Sort in action.</p>
+          </div>
+        </div>
+
+        <div class="comparison-area">
+          <div class="comparison-title">
+            <span class="stage-title">CURRENT COMPARISON</span>
+            <span id="comparisonHint">Waiting for a comparison</span>
+          </div>
+          <div class="candidate-row">
+            <div class="candidate-card candidate-left" id="leftCandidate">
+              <span class="candidate-label">LEFT VALUE</span>
+              <strong>—</strong>
+              <small>Waiting</small>
+            </div>
+            <div class="versus">VS</div>
+            <div class="candidate-card candidate-right" id="rightCandidate">
+              <span class="candidate-label">RIGHT VALUE</span>
+              <strong>—</strong>
+              <small>Waiting</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card"><span>COMPARISONS</span><strong id="comparisonCount">0</strong></div>
+          <div class="metric-card"><span>MERGE OPERATIONS</span><strong id="mergeCount">0</strong></div>
+          <div class="metric-card"><span>CURRENT STEP</span><strong id="currentStep">0 / 0</strong></div>
+          <div class="metric-card"><span>ARRAY STATUS</span><strong id="arrayStatus">Unsorted</strong></div>
+        </div>
+      </section>
+
+      <aside class="learning-panel panel">
+        <div class="panel-heading learning-heading">
+          <div>
+            <p class="eyebrow">LEARN THE LOGIC</p>
+            <h2>Algorithm pseudocode</h2>
+          </div>
+          <span class="code-tag">MERGE SORT</span>
+        </div>
+        <p class="code-intro">The highlighted line follows the current animation step.</p>
+        <ol class="code-list" id="pseudoCode">
+          <li data-line="1"><code>mergeSort(arr, left, right)</code></li>
+          <li data-line="2"><code>if left &gt;= right: return</code></li>
+          <li data-line="3"><code>mid = (left + right) // 2</code></li>
+          <li data-line="4"><code>mergeSort(arr, left, mid)</code></li>
+          <li data-line="5"><code>mergeSort(arr, mid + 1, right)</code></li>
+          <li data-line="6"><code>merge(arr, left, mid, right)</code></li>
+          <li data-line="7"><code>copy left and right subarrays</code></li>
+          <li data-line="8"><code>i = 0, j = 0, k = left</code></li>
+          <li data-line="9"><code>while i &lt; L.length and j &lt; R.length:</code></li>
+          <li data-line="10"><code>if L[i] &lt;= R[j]:</code></li>
+          <li data-line="11"><code>arr[k] = smaller value; move pointer</code></li>
+          <li data-line="12"><code>append remaining elements</code></li>
+          <li data-line="13"><code>return merged segment</code></li>
+        </ol>
+
+        <div class="concept-card">
+          <div class="concept-icon">⌘</div>
+          <div>
+            <h3>Divide and Conquer</h3>
+            <p>Merge Sort divides the array into smaller parts, sorts those parts, and combines them into one sorted array.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="info-panel panel">
+        <p class="eyebrow">THE IDEA</p>
+        <h2>How Merge Sort works</h2>
+        <div class="steps-row">
+          <div class="idea-step"><span class="idea-number">01</span><div><h3>Divide</h3><p>Split the array into two halves again and again until each part has one element.</p></div></div>
+          <div class="idea-arrow">→</div>
+          <div class="idea-step"><span class="idea-number">02</span><div><h3>Conquer</h3><p>Compare values from the smaller parts and place the smaller value first.</p></div></div>
+          <div class="idea-arrow">→</div>
+          <div class="idea-step"><span class="idea-number">03</span><div><h3>Combine</h3><p>Merge the sorted parts until the complete array is in ascending order.</p></div></div>
+        </div>
+      </article>
+
+      <article class="complexity-panel panel">
+        <p class="eyebrow">PERFORMANCE</p>
+        <h2>Time &amp; space complexity</h2>
+        <div class="complexity-list">
+          <div><span>Best case</span><strong>O(n log n)</strong></div>
+          <div><span>Average case</span><strong>O(n log n)</strong></div>
+          <div><span>Worst case</span><strong>O(n log n)</strong></div>
+          <div><span>Space complexity</span><strong>O(n)</strong></div>
+        </div>
+        <p class="complexity-note">The array is divided into about log n levels, and each level processes n elements.</p>
+      </article>
+    </section>
+
+    <footer class="footer"><span>MERGE SORT VISUALIZER</span><span>Built for learning · HTML · CSS · JavaScript</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
